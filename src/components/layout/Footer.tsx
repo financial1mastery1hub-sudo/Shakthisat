@@ -25,6 +25,7 @@ const Footer = () => {
                 <img
                   src="https://raw.githubusercontent.com/financial1mastery1hub-sudo/Shakthisat/main/src/img/shakthisat.png"
                   className="w-1/2"
+                  loading="lazy"
                   alt="Mission ShakthiSat - Space Kidz India Logo"
                   title="Mission ShakthiSat - Empowering 12,000 Girls from 108 Countries"
                 />
@@ -84,7 +85,7 @@ const Footer = () => {
               {/* Email */}
               <div className="flex items-center space-x-2 text-white/70">
                 <Mail size={16} />
-                <span className="text-sm">care@shakthisat.com</span>
+                <span className="text-sm">shakthisat@hotmail.com</span>
               </div>
 
               {/* Phone */}

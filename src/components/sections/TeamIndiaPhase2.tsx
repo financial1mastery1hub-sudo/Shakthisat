@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useRef } from 'react';
-import teamIndiaPhase2Img from '../../img/1.png';
+import teamIndiaPhase2Img from '../../img/1.jpg';
 
 const TeamIndiaPhase2 = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -8,7 +8,7 @@ const TeamIndiaPhase2 = () => {
   return (
     <section
       ref={sectionRef}
-      className='relative min-h-screen py-24 px-4 md:px-8 overflow-hidden'
+      className='relative pt-20 md:pt-24 pb-4 md:pb-6 px-4 md:px-8 overflow-hidden'
       id='team-india-phase2'
     >
       {/* ── Ambient Background Effects ── */}
@@ -46,14 +46,16 @@ const TeamIndiaPhase2 = () => {
       </div>
 
       {/* ── Main Content ── */}
-      <div className='relative z-10 max-w-6xl mx-auto'>
+      {/* Text on the left, photo on the right (stacked on phones) */}
+      <div className='relative z-10 max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,1fr)_380px] gap-10 lg:gap-16 items-center'>
+        <div>
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
           viewport={{ once: true }}
-          className='text-center mb-14'
+          className='text-center lg:text-left'
         >
           {/* Overline badge */}
           <motion.div
@@ -63,12 +65,8 @@ const TeamIndiaPhase2 = () => {
             viewport={{ once: true }}
             className='inline-flex items-center gap-2 mb-6 px-5 py-2 rounded-full border border-purple-500/30 bg-purple-900/20 backdrop-blur-sm'
           >
-            <span className='relative flex h-2.5 w-2.5'>
-              <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75' />
-              <span className='relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-400' />
-            </span>
             <span className='text-sm font-medium tracking-wider text-purple-200 uppercase'>
-              Phase 2 — Now Underway
+              Phase 2
             </span>
           </motion.div>
 
@@ -83,7 +81,7 @@ const TeamIndiaPhase2 = () => {
             </span>
           </h2>
 
-          <p className='max-w-2xl mx-auto text-base md:text-lg text-white/60 leading-relaxed'>
+          <p className='max-w-2xl mx-auto lg:mx-0 text-base md:text-lg text-white/60 leading-relaxed'>
             10 extraordinary young women from across India — from Gujarat to Nagaland, Kashmir to Tamil Nadu — 
             chosen to represent the nation at{' '}
             <span className='text-purple-300 font-medium'>Gautam Buddha University, Greater Noida</span>, 
@@ -91,13 +89,34 @@ const TeamIndiaPhase2 = () => {
           </p>
         </motion.div>
 
+        {/* ── Bottom accent text ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          viewport={{ once: true }}
+          className='mt-8 text-center lg:text-left'
+        >
+          <p className='text-white/40 text-sm md:text-base italic tracking-wide'>
+            "One Mission. Ten States. A Nation United by the Stars."
+          </p>
+
+          {/* Decorative divider */}
+          <div className='flex items-center justify-center lg:justify-start gap-3 mt-6'>
+            <div className='h-px w-12 bg-gradient-to-r from-transparent to-purple-500/50' />
+            <div className='w-1.5 h-1.5 rounded-full bg-purple-400/60' />
+            <div className='h-px w-12 bg-gradient-to-l from-transparent to-teal-500/50' />
+          </div>
+        </motion.div>
+        </div>
+
         {/* ── Image Showcase ── */}
         <motion.div
           initial={{ opacity: 0, y: 60, scale: 0.95 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.1, ease: [0.23, 1, 0.32, 1] }}
           viewport={{ once: true, margin: '-50px' }}
-          className='relative group'
+          className='relative group w-full max-w-[340px] sm:max-w-[380px] mx-auto'
         >
           {/* Outer glow ring */}
           <div className='absolute -inset-[2px] rounded-3xl bg-gradient-to-br from-purple-500/50 via-teal-400/30 to-purple-600/50 opacity-60 group-hover:opacity-100 transition-opacity duration-700 blur-sm' />
@@ -124,26 +143,6 @@ const TeamIndiaPhase2 = () => {
 
             {/* Bottom shimmer bar */}
             <div className='absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-teal-400/40 to-transparent' />
-          </div>
-        </motion.div>
-
-        {/* ── Bottom accent text ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          viewport={{ once: true }}
-          className='mt-10 text-center'
-        >
-          <p className='text-white/40 text-sm md:text-base italic tracking-wide'>
-            "One Mission. Ten States. A Nation United by the Stars."
-          </p>
-
-          {/* Decorative divider */}
-          <div className='flex items-center justify-center gap-3 mt-6'>
-            <div className='h-px w-12 bg-gradient-to-r from-transparent to-purple-500/50' />
-            <div className='w-1.5 h-1.5 rounded-full bg-purple-400/60' />
-            <div className='h-px w-12 bg-gradient-to-l from-transparent to-teal-500/50' />
           </div>
         </motion.div>
       </div>

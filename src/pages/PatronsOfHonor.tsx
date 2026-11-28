@@ -14,7 +14,7 @@ const patronImages = import.meta.glob('../img/Patrons/*', {
   import: 'default',
 });
 
-const FEATURED_PATRON_KEY = '../img/Patrons/Smt Meenkashi Lekhi.png';
+const FEATURED_PATRON_KEY = '../img/Patrons/Smt Meenkashi Lekhi.jpg';
 const featuredPatronSrc = (patronImages[FEATURED_PATRON_KEY] as string | undefined) ?? null;
 
 type GalleryItem = {

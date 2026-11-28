@@ -1,3 +1,18 @@
+// Apple-inspired colour ramp (light greys -> Action Blue -> near-black tiles).
+const appleRamp = {
+  50: '#fbfbfd',
+  100: '#f5f5f7',
+  200: '#e8e8ed',
+  300: '#d2d2d7',
+  400: '#2997ff',
+  500: '#0071e3',
+  600: '#0066cc',
+  700: '#1d1d1f',
+  800: '#161617',
+  900: '#111112',
+  950: '#000000',
+};
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: ['class'],
@@ -15,6 +30,11 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       colors: {
+        // Apple-style theme: the site's purple / teal / fuchsia accents all map to
+        // one neutral + single-blue ramp, so every gradient becomes a clean flat colour.
+        purple: appleRamp,
+        teal: appleRamp,
+        fuchsia: appleRamp,
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

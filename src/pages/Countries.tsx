@@ -27,6 +27,118 @@ const COUNTRIES = [
   'Uzbekistan', 'Zambia', 'Zimbabwe'
 ];
 
+// Flag images live in public/flags (from flagcdn.com), named by country code.
+const FLAG_CODES: Record<string, string> = {
+  "India": "in",
+  "Angola": "ao",
+  "Argentina": "ar",
+  "Australia": "au",
+  "Austria": "at",
+  "Bahamas": "bs",
+  "Benin": "bj",
+  "Bolivia": "bo",
+  "Botswana": "bw",
+  "Brazil": "br",
+  "UAE": "ae",
+  "Brunei": "bn",
+  "Bhutan": "bt",
+  "Burkina Faso": "bf",
+  "Cameroon": "cm",
+  "Cyprus": "cy",
+  "Central African Republic": "cf",
+  "Chile": "cl",
+  "Colombia": "co",
+  "Costa Rica": "cr",
+  "Egypt": "eg",
+  "Equatorial Guinea": "gq",
+  "El Salvador": "sv",
+  "Saudi Arabia": "sa",
+  "Eswatini": "sz",
+  "Ethiopia": "et",
+  "France": "fr",
+  "Republic of Gabon": "ga",
+  "Gambia": "gm",
+  "Ghana": "gh",
+  "Greece": "gr",
+  "Grenada": "gd",
+  "Guatemala": "gt",
+  "Haiti": "ht",
+  "Honduras": "hn",
+  "Hungary": "hu",
+  "Qatar": "qa",
+  "Afghanistan": "af",
+  "Indonesia": "id",
+  "Ireland": "ie",
+  "Italy": "it",
+  "Ivory Coast": "ci",
+  "Jamaica": "jm",
+  "Jordan": "jo",
+  "Kenya": "ke",
+  "Kyrgyzstan": "kg",
+  "Latvia": "lv",
+  "Lesotho": "ls",
+  "Liberia": "lr",
+  "Oman": "om",
+  "Luxembourg": "lu",
+  "Macedonia": "mk",
+  "Madagascar": "mg",
+  "Malawi": "mw",
+  "Malaysia": "my",
+  "Malta": "mt",
+  "Mexico": "mx",
+  "Moldova": "md",
+  "Monaco": "mc",
+  "Mongolia": "mn",
+  "Montenegro": "me",
+  "Morocco": "ma",
+  "Kuwait": "kw",
+  "Mozambique": "mz",
+  "Namibia": "na",
+  "Nepal": "np",
+  "Netherlands": "nl",
+  "Switzerland": "ch",
+  "Nigeria": "ng",
+  "Guyana": "gy",
+  "Palau": "pw",
+  "Papua New Guinea": "pg",
+  "Paraguay": "py",
+  "Peru": "pe",
+  "Philippines": "ph",
+  "Bahrain": "bh",
+  "Portugal": "pt",
+  "Romania": "ro",
+  "Rwanda": "rw",
+  "Samoa": "ws",
+  "Senegal": "sn",
+  "Serbia": "rs",
+  "Seychelles": "sc",
+  "Sierra Leone": "sl",
+  "Singapore": "sg",
+  "Slovenia": "si",
+  "South Africa": "za",
+  "Panama": "pa",
+  "Spain": "es",
+  "Sri Lanka": "lk",
+  "St Lucia": "lc",
+  "St Vincent and the Grenadines": "vc",
+  "St Kitts and Nevis": "kn",
+  "Tanzania": "tz",
+  "Thailand": "th",
+  "The Solomon Islands": "sb",
+  "Togo": "tg",
+  "Trinidad and Tobago": "tt",
+  "Tunisia": "tn",
+  "Turkmenistan": "tm",
+  "Myanmar": "mm",
+  "Poland": "pl",
+  "Uganda": "ug",
+  "United Kingdom": "gb",
+  "Uruguay": "uy",
+  "Uzbekistan": "uz",
+  "Zambia": "zm",
+  "Zimbabwe": "zw",
+};
+
 const Countries = () => {
   const [search, setSearch] = useState('');
 
@@ -92,7 +204,7 @@ const Countries = () => {
             />
           </Suspense>
           <p className="text-center text-white/60 text-sm mt-4">
-            Countries highlighted in purple and teal represent ShakthiSAT participating nations
+            Countries highlighted in blue represent ShakthiSAT participating nations
           </p>
         </motion.div>
 
@@ -137,7 +249,18 @@ const Countries = () => {
                 className="bg-black/40 backdrop-blur-sm rounded-lg p-4 border border-purple-500/20 hover:border-teal-500/40 transition-all hover:transform hover:scale-105 group"
               >
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-gradient-to-r from-purple-500 to-teal-500 group-hover:animate-pulse"></div>
+                  {FLAG_CODES[country] ? (
+                    <img
+                      src={`/flags/${FLAG_CODES[country]}.png`}
+                      alt={`Flag of ${country}`}
+                      width={28}
+                      height={20}
+                      loading="lazy"
+                      className="w-7 h-5 shrink-0 rounded-[3px] object-cover ring-1 ring-white/15"
+                    />
+                  ) : (
+                    <div className="w-2 h-2 rounded-full bg-gradient-to-r from-purple-500 to-teal-500 group-hover:animate-pulse"></div>
+                  )}
                   <p className="text-white/90 text-sm font-medium">{country}</p>
                 </div>
               </motion.div>

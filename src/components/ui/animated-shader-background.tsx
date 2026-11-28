@@ -10,6 +10,7 @@ const AnimatedShaderBackground = () => {
   );
   const animationFrameRef = useRef<number>();
   const isPausedRef = useRef(false);
+  const isOffscreenRef = useRef(false);
 
   useEffect(() => {
     if (isReducedMotion) return;
@@ -25,17 +26,22 @@ const AnimatedShaderBackground = () => {
       precision: 'lowp',
       powerPreference: 'high-performance',
     });
+    // Performance: the effect is a soft glow, so render it at half resolution
+    // (the browser scales it up smoothly) instead of up to 1.5x full resolution.
+    const RENDER_SCALE = 0.5;
+    renderer.setPixelRatio(RENDER_SCALE);
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
+
+    const bufferSize = () =>
+      renderer.getDrawingBufferSize(new THREE.Vector2());
 
     const material = new THREE.ShaderMaterial({
       uniforms: {
         iTime: { value: 0 },
-        iResolution: {
-          value: new THREE.Vector2(window.innerWidth, window.innerHeight),
-        },
+        // Must match the real drawing size so the pattern looks the same at any scale.
+        iResolution: { value: bufferSize() },
       },
       vertexShader: `
         void main() {
@@ -112,8 +118,14 @@ const AnimatedShaderBackground = () => {
       isPausedRef.current = document.hidden;
     };
 
+    // Pause while the background is scrolled out of view.
+    const observer = new IntersectionObserver(([entry]) => {
+      isOffscreenRef.current = !entry.isIntersecting;
+    });
+    observer.observe(container);
+
     const animate = () => {
-      if (!isPausedRef.current) {
+      if (!isPausedRef.current && !isOffscreenRef.current) {
         material.uniforms.iTime.value += 0.25;
         renderer.render(scene, camera);
       }
@@ -123,10 +135,7 @@ const AnimatedShaderBackground = () => {
 
     const handleResize = () => {
       renderer.setSize(window.innerWidth, window.innerHeight);
-      material.uniforms.iResolution.value.set(
-        window.innerWidth,
-        window.innerHeight
-      );
+      material.uniforms.iResolution.value.copy(bufferSize());
     };
 
     window.addEventListener('resize', handleResize);
@@ -136,6 +145,7 @@ const AnimatedShaderBackground = () => {
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
       }
+      observer.disconnect();
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (container.contains(renderer.domElement)) {

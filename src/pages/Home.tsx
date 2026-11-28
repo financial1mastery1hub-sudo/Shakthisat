@@ -89,7 +89,7 @@ const Home = () => {
       <ScrollExpandMedia
         mediaType='video'
         bgImageSrc="/img/shakthisat.png"
-        mediaSrc="https://raw.githubusercontent.com/financial1mastery1hub-sudo/Shakthisat/main/src/img/video.mp4"
+        mediaSrc="/video/mission-shakthisat.mp4"
         date='Global Space Initiative'
         scrollToExpand='Scroll to Expand & Explore'
         useAnimatedShader={true}

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import missionPosterImg from '../../img/shakthisat-srilanka-launch.jpeg';
 
 const MissionPoster = () => {
   return (
@@ -36,7 +37,7 @@ const MissionPoster = () => {
             <div className='absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 z-10 pointer-events-none rounded-3xl' />
 
             <img
-                src='src/img/shakthisat-srilanka-launch.jpeg'
+                src={missionPosterImg}
                 alt='Mission ShakthiSat ...'
                 className='w-auto h-auto block mx-auto max-w-full'
                 loading='eager'                               

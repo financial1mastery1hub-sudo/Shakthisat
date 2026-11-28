@@ -94,9 +94,9 @@ const InteractiveGlobe = memo(({
           highlightedFeatures.forEach((feature) => {
             path(feature);
           });
-          context.fillStyle = 'rgba(168, 85, 247, 0.6)';
+          context.fillStyle = 'rgba(41, 151, 255, 0.6)';
           context.fill();
-          context.strokeStyle = '#14b8a6';
+          context.strokeStyle = '#2997ff';
           context.lineWidth = 1.2 * scaleFactor;
           context.stroke();
         }

@@ -10,6 +10,8 @@ import Advisors from './pages/Advisors';
 import Countries from './pages/Countries';
 import Devis from './pages/Devis';
 import PatronsOfHonor from './pages/PatronsOfHonor';
+import Gallery from './pages/Gallery';
+import GlobalGirrlzSAT from './pages/GlobalGirrlzSAT';
 
 function App() {
   const [showWelcome, setShowWelcome] = useState(true);
@@ -43,6 +45,8 @@ function App() {
           <Route path="/advisors" element={<Advisors />} />
           <Route path="/countries" element={<Countries />} />
           <Route path="/devis" element={<Devis />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/globalgirrlzsat" element={<GlobalGirrlzSAT />} />
         </Routes>
       </Layout>
     </Router>

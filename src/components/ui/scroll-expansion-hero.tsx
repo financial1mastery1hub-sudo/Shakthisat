@@ -7,6 +7,7 @@ import {
   WheelEvent,
 } from 'react';
 import { motion } from 'framer-motion';
+import { Volume2, VolumeX } from 'lucide-react';
 import BackgroundCanvas from './background-canvas';
 import AnimatedShaderBackground from './animated-shader-background';
 
@@ -40,6 +41,21 @@ const ScrollExpandMedia = ({
   const [touchStartY, setTouchStartY] = useState<number>(0);
   const [isMobileState, setIsMobileState] = useState<boolean>(false);
   const [shouldRenderShader, setShouldRenderShader] = useState<boolean>(false);
+  const [isMuted, setIsMuted] = useState<boolean>(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  // Browsers only autoplay muted video, so sound is turned on by the visitor.
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    if (!nextMuted) {
+      video.volume = 1;
+      void video.play().catch(() => undefined);
+    }
+    setIsMuted(nextMuted);
+  };
 
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const scrollProgressRef = useRef<number>(0);
@@ -274,7 +290,7 @@ const ScrollExpandMedia = ({
                   height: `${mediaHeight}px`,
                   maxWidth: '95vw',
                   maxHeight: '85vh',
-                  boxShadow: '0px 0px 50px rgba(147, 51, 234, 0.3)',
+                  boxShadow: '0px 0px 50px rgba(0, 0, 0, 0.45)',
                   borderRadius: `${borderRadius}px`,
                   willChange: 'width, height, border-radius',
                   transform: 'translate3d(-50%, -50%, 0)',
@@ -317,6 +333,7 @@ const ScrollExpandMedia = ({
                   ) : (
                     <div className='relative w-full h-full pointer-events-none'>
                       <video
+                        ref={videoRef}
                         src={mediaSrc}
                         poster={posterSrc}
                         autoPlay
@@ -342,6 +359,26 @@ const ScrollExpandMedia = ({
                         animate={{ opacity: 0.5 - scrollProgress * 0.3 }}
                         transition={{ duration: 0.2 }}
                       />
+
+                      <button
+                        type='button'
+                        onClick={toggleSound}
+                        aria-label={isMuted ? 'Turn sound on' : 'Turn sound off'}
+                        title={isMuted ? 'Turn sound on' : 'Turn sound off'}
+                        // Bottom-right corner: sits further in while the video is still a circle,
+                        // and moves into the corner as it expands.
+                        style={{
+                          right: `${16 - scrollProgress * 13}%`,
+                          bottom: `${16 - scrollProgress * 13}%`,
+                        }}
+                        className='pointer-events-auto absolute z-30 flex items-center justify-center rounded-full bg-black/60 p-1.5 text-white backdrop-blur-sm border border-white/20 transition hover:bg-black/80'
+                      >
+                        {isMuted ? (
+                          <VolumeX size={14} aria-hidden='true' />
+                        ) : (
+                          <Volume2 size={14} aria-hidden='true' />
+                        )}
+                      </button>
                     </div>
                   )
                 ) : (
@@ -394,7 +431,7 @@ const ScrollExpandMedia = ({
             </div>
 
             <motion.section
-              className='flex flex-col w-full px-8 py-10 md:px-16 lg:py-20'
+              className='flex flex-col w-full px-8 pt-10 pb-0 md:px-16 lg:pt-20'
               initial={{ opacity: 0 }}
               animate={{ opacity: showContent ? 1 : 0 }}
               transition={{ duration: 0.7 }}
