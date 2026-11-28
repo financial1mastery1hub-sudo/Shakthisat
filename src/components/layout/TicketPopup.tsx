@@ -66,7 +66,7 @@ const TicketPopup = () => {
           type="button"
           onClick={openPopup}
           aria-label="Send your name to space"
-          className="group fixed bottom-4 left-4 z-[55] w-44 sm:w-56 overflow-hidden rounded-2xl border border-purple-400/40 bg-black/80 text-left shadow-xl shadow-purple-900/60 backdrop-blur-md"
+          className="group fixed bottom-3 left-3 sm:bottom-4 sm:left-4 z-[55] w-32 sm:w-56 rounded-xl sm:rounded-2xl overflow-hidden border border-purple-400/40 bg-black/80 text-left shadow-xl shadow-purple-900/60 backdrop-blur-md"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: [0, -6, 0] }}
           transition={{
@@ -85,8 +85,8 @@ const TicketPopup = () => {
             {/* Light sweep across the ticket on hover */}
             <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
           </div>
-          <div className="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-teal-500 px-3 py-2 text-xs sm:text-sm font-semibold text-white">
-            <Rocket size={16} className="shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-purple-600 to-teal-500 px-2 py-1.5 sm:px-3 sm:py-2 text-[10px] leading-tight sm:text-sm font-semibold text-white">
+            <Rocket size={14} className="shrink-0" aria-hidden="true" />
             Send your name to space
           </div>
         </motion.button>

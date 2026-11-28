@@ -102,7 +102,7 @@ const AboutUs = () => {
             </p>
             <div className="rounded-2xl overflow-hidden border border-purple-500/30 shadow-2xl shadow-purple-900/40 aspect-video">
               <iframe
-                src="https://www.youtube.com/embed/PiWl1cicZH0"
+                src="https://www.youtube.com/embed/0LjPmTbDcvE"
                 title="Mission ShakthiSat Video"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

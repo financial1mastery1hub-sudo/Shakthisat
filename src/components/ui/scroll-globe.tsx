@@ -24,6 +24,18 @@ const defaultGlobeConfig = {
   ]
 };
 
+const PHONE_QUERY = "(max-width: 767px)";
+function useIsPhone() {
+  const [isPhone, setIsPhone] = useState(() => typeof window !== "undefined" && window.matchMedia(PHONE_QUERY).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE_QUERY);
+    const onChange = () => setIsPhone(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return isPhone;
+}
+
 const parsePercent = (str: string): number => parseFloat(str.replace('%', ''));
 
 function ScrollGlobe({ sectionIds, globeConfig = defaultGlobeConfig }: ScrollGlobeProps) {
@@ -119,7 +131,9 @@ function ScrollGlobe({ sectionIds, globeConfig = defaultGlobeConfig }: ScrollGlo
   }, [sectionIds]);
 
   // Get current position or default to mission overview center
-  const currentPosition = activeSection >= 0 
+  // On phones the globe stays still in the centre so it is always fully visible
+  const isPhone = useIsPhone();
+  const currentPosition = isPhone ? { top: 50, left: 50, scale: 1 } : activeSection >= 0 
     ? calculatedPositions[Math.min(activeSection, calculatedPositions.length - 1)]
     : calculatedPositions[0];  // Default to mission overview position
 
